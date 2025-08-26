@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: ./tech-app-backend
+    ports:
+      - "3600:3600"
+    environment:
+      - NODE_ENV=production
+      - PORT=3600
+
+  frontend:
+    build: ./tech-app-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
